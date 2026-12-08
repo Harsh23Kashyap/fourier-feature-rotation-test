@@ -1,0 +1,6 @@
+{"split": "train", "image": 0, "kind": "none", "scale": 0.0, "lr": 0.01, "steps": 400, "crop": 128, "seconds": 15.2, "train_psnr": 15.299304962158203, "test_psnr": 15.36701774597168}
+{"split": "train", "image": 0, "kind": "posenc", "scale": 4.0, "lr": 0.001, "steps": 400, "crop": 128, "seconds": 17.9, "train_psnr": 37.84082794189453, "test_psnr": 23.646860122680664}
+{"split": "train", "image": 0, "kind": "gaussian", "scale": 2.5, "lr": 0.001, "steps": 400, "crop": 128, "seconds": 17.8, "train_psnr": 33.95461654663086, "test_psnr": 24.135377883911133}
+{"split": "train", "image": 1, "kind": "none", "scale": 0.0, "lr": 0.01, "steps": 400, "crop": 128, "seconds": 12.5, "train_psnr": 27.206432342529297, "test_psnr": 27.18990707397461}
+{"split": "train", "image": 1, "kind": "posenc", "scale": 4.0, "lr": 0.001, "steps": 400, "crop": 128, "seconds": 16.9, "train_psnr": 43.11385726928711, "test_psnr": 28.375858306884766}
+{"split": "train", "image": 1, "kind": "gaussian", "scale": 2.5, "lr": 0.001, "steps": 400, "crop": 128, "seconds": 40.0, "train_psnr": 37.398624420166016, "test_psnr": 28.590219497680664}

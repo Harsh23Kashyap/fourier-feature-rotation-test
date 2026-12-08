@@ -1,0 +1,94 @@
+{
+ "pairs": [
+  {
+   "name": "light body text",
+   "fg": "#1C1B18",
+   "bg": "#F6F4EE",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text",
+   "fg": "#5B584F",
+   "bg": "#F6F4EE",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text and links",
+   "fg": "#0A2F84",
+   "bg": "#F6F4EE",
+   "kind": "text"
+  },
+  {
+   "name": "light text on card",
+   "fg": "#1C1B18",
+   "bg": "#FFFFFF",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on card",
+   "fg": "#0A2F84",
+   "bg": "#FFFFFF",
+   "kind": "text"
+  },
+  {
+   "name": "light primary button label",
+   "fg": "#FFFFFF",
+   "bg": "#0A2F84",
+   "kind": "text"
+  },
+  {
+   "name": "light control series mark",
+   "fg": "#7A756A",
+   "bg": "#F6F4EE",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring",
+   "fg": "#0A2F84",
+   "bg": "#F6F4EE",
+   "kind": "ui"
+  },
+  {
+   "name": "dark body text",
+   "fg": "#ECEAE3",
+   "bg": "#15161A",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text",
+   "fg": "#A9A59A",
+   "bg": "#15161A",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text and links",
+   "fg": "#9DB2F2",
+   "bg": "#15161A",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on card",
+   "fg": "#ECEAE3",
+   "bg": "#1E2026",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on card",
+   "fg": "#9DB2F2",
+   "bg": "#1E2026",
+   "kind": "text"
+  },
+  {
+   "name": "dark primary button label",
+   "fg": "#15161A",
+   "bg": "#9DB2F2",
+   "kind": "text"
+  },
+  {
+   "name": "dark control series mark",
+   "fg": "#8C877C",
+   "bg": "#15161A",
+   "kind": "ui"
+  }
+ ]
+}

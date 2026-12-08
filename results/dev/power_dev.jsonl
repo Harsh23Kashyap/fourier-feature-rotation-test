@@ -1,0 +1,16 @@
+{"split": "train", "image": 0, "kind": "posenc", "scale": 4.0, "angle": 0.0, "seconds": 25.4, "train_psnr": 37.84082794189453, "test_psnr": 23.646860122680664}
+{"split": "train", "image": 0, "kind": "posenc", "scale": 4.0, "angle": 45.0, "seconds": 28.6, "train_psnr": 38.671775817871094, "test_psnr": 23.75423812866211}
+{"split": "train", "image": 0, "kind": "gaussian", "scale": 2.5, "angle": 0.0, "seconds": 22.4, "train_psnr": 33.95461654663086, "test_psnr": 24.135377883911133}
+{"split": "train", "image": 0, "kind": "gaussian", "scale": 2.5, "angle": 45.0, "seconds": 25.2, "train_psnr": 33.000545501708984, "test_psnr": 23.936153411865234}
+{"split": "train", "image": 1, "kind": "posenc", "scale": 4.0, "angle": 0.0, "seconds": 6.0, "train_psnr": 43.11385726928711, "test_psnr": 28.375858306884766}
+{"split": "train", "image": 1, "kind": "posenc", "scale": 4.0, "angle": 45.0, "seconds": 5.0, "train_psnr": 42.810707092285156, "test_psnr": 28.542367935180664}
+{"split": "train", "image": 1, "kind": "gaussian", "scale": 2.5, "angle": 0.0, "seconds": 6.4, "train_psnr": 37.398624420166016, "test_psnr": 28.590219497680664}
+{"split": "train", "image": 1, "kind": "gaussian", "scale": 2.5, "angle": 45.0, "seconds": 6.2, "train_psnr": 39.989463806152344, "test_psnr": 28.763504028320312}
+{"split": "train", "image": 2, "kind": "posenc", "scale": 4.0, "angle": 0.0, "seconds": 7.3, "train_psnr": 40.61858367919922, "test_psnr": 21.062503814697266}
+{"split": "train", "image": 2, "kind": "posenc", "scale": 4.0, "angle": 45.0, "seconds": 7.9, "train_psnr": 35.12466049194336, "test_psnr": 20.940732955932617}
+{"split": "train", "image": 2, "kind": "gaussian", "scale": 2.5, "angle": 0.0, "seconds": 7.0, "train_psnr": 34.11470031738281, "test_psnr": 21.329036712646484}
+{"split": "train", "image": 2, "kind": "gaussian", "scale": 2.5, "angle": 45.0, "seconds": 5.7, "train_psnr": 34.35859298706055, "test_psnr": 21.352752685546875}
+{"split": "train", "image": 3, "kind": "posenc", "scale": 4.0, "angle": 0.0, "seconds": 5.4, "train_psnr": 42.67538070678711, "test_psnr": 26.003910064697266}
+{"split": "train", "image": 3, "kind": "posenc", "scale": 4.0, "angle": 45.0, "seconds": 5.4, "train_psnr": 42.16514205932617, "test_psnr": 26.277387619018555}
+{"split": "train", "image": 3, "kind": "gaussian", "scale": 2.5, "angle": 0.0, "seconds": 5.6, "train_psnr": 33.63718032836914, "test_psnr": 26.368940353393555}
+{"split": "train", "image": 3, "kind": "gaussian", "scale": 2.5, "angle": 45.0, "seconds": 6.1, "train_psnr": 38.650611877441406, "test_psnr": 26.683635711669922}

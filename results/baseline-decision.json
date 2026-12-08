@@ -1,0 +1,7 @@
+{
+ "accepted": true,
+ "by": "orchestrator",
+ "date": "2026-12-06",
+ "reason": "Baseline kept the paper ordering (no mapping < positional < Gaussian) on 2 of 2 dev images; the 3 dB margin missed on image 1 (1.40 dB) at the reduced 64x64 grid and 400 steps. Accepted as a stated setup difference; the extension result is inconclusive either way and every page states the baseline miss.",
+ "confirms": "AMENDMENT-1.md"
+}

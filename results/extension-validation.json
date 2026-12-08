@@ -1,0 +1,285 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/runs/primary/rows.jsonl": "7d6c6fa4d5a934705d807d4fbf3102aaee2d56a9f3083c8fae719553944d094f",
+  "results/runs/primary/progress.jsonl": "3a5c8f86c0daeb3745984b9215ade4c3c80bfc98922e9f701ddce4f93ebcd00c",
+  "results/runs/primary/mechanism.json": "301fcd5c77b72744b0600cff5a292650149fe8ab64262cc119248a9f84f92020",
+  "results/extension-primary-analysis.json": "7b4f13e8b5429bd9e9558f4d05a44555473676fecb471e8c83b20578a69f68df"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count 48 = 12 images x 4 conditions",
+   "ok": true,
+   "detail": "48 rows"
+  },
+  {
+   "name": "each (image, condition) exactly once",
+   "ok": true,
+   "detail": "48 distinct of 48"
+  },
+  {
+   "name": "cohort is test images 0 to 11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "scale fixed per kind (posenc 4, gaussian 2.5)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "row order equals protocol run order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rows match progress log labels and order",
+   "ok": true,
+   "detail": "48 progress entries"
+  },
+  {
+   "name": "PSNR values finite and in 5 to 80 dB",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism ratio for every cohort image, positive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D_p mean, sd, interval match report",
+   "ok": true,
+   "detail": "mean/sd max abs diff 0.00e+00 (tol 1e-09); interval 2.28e-08 (tol 1e-06)"
+  },
+  {
+   "name": "D_g mean, sd, interval match report",
+   "ok": true,
+   "detail": "mean/sd max abs diff 0.00e+00 (tol 1e-09); interval 3.18e-08 (tol 1e-06)"
+  },
+  {
+   "name": "D_p_minus_D_g mean, sd, interval match report",
+   "ok": true,
+   "detail": "mean/sd max abs diff 1.11e-16 (tol 1e-09); interval 3.65e-08 (tol 1e-06)"
+  },
+  {
+   "name": "D_p_per_image match report (4 dp)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D_g_per_image match report (4 dp)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_images matches report",
+   "ok": true,
+   "detail": "12 vs 12"
+  },
+  {
+   "name": "sign_positive matches report",
+   "ok": true,
+   "detail": "5 vs 5"
+  },
+  {
+   "name": "sign_negative matches report",
+   "ok": true,
+   "detail": "7 vs 7"
+  },
+  {
+   "name": "sign_floor_met matches report",
+   "ok": true,
+   "detail": "False vs False"
+  },
+  {
+   "name": "target_met matches report",
+   "ok": true,
+   "detail": "False vs False"
+  },
+  {
+   "name": "outcome matches report",
+   "ok": true,
+   "detail": "'inconclusive (confounded: control interval leaves the margin)' vs 'inconclusive (confounded: control interval leaves the margin)'"
+  },
+  {
+   "name": "sign identity: positive + negative + zero = 12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: mean(D_p - D_g) = mean D_p - mean D_g",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "spearman matches report",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seconds per fit mean matches report",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "train PSNR means match report",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dataset sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": "f0dbc896da577714e1943da0fd1ea0aceb863638e357b5fe546cc2ac2078e841"
+  },
+  {
+   "name": "sealed files unchanged",
+   "ok": true,
+   "detail": "0 changed of 6"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder rows (seeded shuffle)",
+   "rejected": true,
+   "failed_checks": [
+    "row order equals protocol run order",
+    "rows match progress log labels and order"
+   ]
+  },
+  {
+   "name": "swap two adjacent rows",
+   "rejected": true,
+   "failed_checks": [
+    "row order equals protocol run order",
+    "rows match progress log labels and order"
+   ]
+  },
+  {
+   "name": "score change +0.05 dB on image 0 posenc 0 degrees",
+   "rejected": true,
+   "failed_checks": [
+    "D_p mean, sd, interval match report",
+    "D_p_minus_D_g mean, sd, interval match report",
+    "D_p_per_image match report (4 dp)"
+   ]
+  },
+  {
+   "name": "membership change: image 11 replaced by 12",
+   "rejected": true,
+   "failed_checks": [
+    "each (image, condition) exactly once",
+    "cohort is test images 0 to 11",
+    "row order equals protocol run order",
+    "rows match progress log labels and order",
+    "recompute"
+   ]
+  },
+  {
+   "name": "membership change: image 5 dropped",
+   "rejected": true,
+   "failed_checks": [
+    "row count 48 = 12 images x 4 conditions",
+    "each (image, condition) exactly once",
+    "cohort is test images 0 to 11",
+    "row order equals protocol run order",
+    "rows match progress log labels and order",
+    "recompute"
+   ]
+  },
+  {
+   "name": "label flip: posenc 0 and 45 degrees swapped on image 0",
+   "rejected": true,
+   "failed_checks": [
+    "row order equals protocol run order",
+    "rows match progress log labels and order",
+    "D_p mean, sd, interval match report",
+    "D_p_minus_D_g mean, sd, interval match report",
+    "D_p_per_image match report (4 dp)",
+    "sign_positive matches report",
+    "sign_negative matches report",
+    "spearman matches report",
+    "train PSNR means match report"
+   ]
+  },
+  {
+   "name": "label flip: gaussian row relabelled posenc",
+   "rejected": true,
+   "failed_checks": [
+    "each (image, condition) exactly once",
+    "scale fixed per kind (posenc 4, gaussian 2.5)",
+    "row order equals protocol run order",
+    "rows match progress log labels and order",
+    "recompute"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.20500628153483072,
+  "n_images": 12,
+  "D_p": {
+   "mean": -0.20500628153483072,
+   "sd": 0.49250220930368965,
+   "lo": -0.5179272562685298,
+   "hi": 0.10791469319886834,
+   "n": 12
+  },
+  "D_g": {
+   "mean": -0.11119778951009114,
+   "sd": 0.6882229148888384,
+   "lo": -0.5484737677550674,
+   "hi": 0.3260781887348851,
+   "n": 12
+  },
+  "D_p_minus_D_g": {
+   "mean": -0.09380849202473958,
+   "sd": 0.7905966351898405,
+   "lo": -0.596129628927981,
+   "hi": 0.40851264487850186,
+   "n": 12
+  },
+  "D_p_per_image": [
+   0.11810874938964844,
+   0.06322097778320312,
+   -0.08815193176269531,
+   -0.30037498474121094,
+   -0.18577194213867188,
+   0.11370658874511719,
+   -0.7858734130859375,
+   -0.2258129119873047,
+   -0.07188224792480469,
+   0.3795604705810547,
+   0.0034847259521484375,
+   -1.4802894592285156
+  ],
+  "D_g_per_image": [
+   0.2313213348388672,
+   0.0040645599365234375,
+   0.060329437255859375,
+   -0.2711219787597656,
+   -2.1338634490966797,
+   0.09389877319335938,
+   -0.24903297424316406,
+   -0.04676246643066406,
+   0.1771240234375,
+   0.7375068664550781,
+   -0.07903099060058594,
+   0.14119338989257812
+  ],
+  "sign_positive": 5,
+  "sign_negative": 7,
+  "sign_floor_met": false,
+  "spearman_D_p_vs_axis_ratio": 0.26573426573426573,
+  "target_met": false,
+  "outcome": "inconclusive (confounded: control interval leaves the margin)",
+  "seconds_per_fit_mean": 6.795833333333333,
+  "train_psnr_mean": {
+   "posenc_0": 37.209763844807945,
+   "posenc_45": 37.89754009246826,
+   "gaussian_0": 32.90483808517456,
+   "gaussian_45": 32.835761070251465
+  }
+ }
+}

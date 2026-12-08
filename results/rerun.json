@@ -1,0 +1,71 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv (no new build); python -B -s, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, TORCHINDUCTOR_CACHE_DIR and XDG_CACHE_HOME pointed at empty /tmp dirs; new run directory results/runs/rerun-clean",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 TORCHINDUCTOR_CACHE_DIR=/tmp/s102-noinductor XDG_CACHE_HOME=/tmp/s102-nocache ./environment/.venv/bin/python -B -s ./scripts/run_extension.py rerun-clean",
+  "python3 -B validate/compare_rerun.py rerun-clean ..."
+ ],
+ "started": "2026-12-06T03:54:55+0530",
+ "finished": "2026-12-06T04:00:31+0530",
+ "exit_code": 0,
+ "conditions_rerun": "all 4 conditions (posenc 0 and 45, Gaussian control 0 and 45) on test images 0 to 11, 48 fits",
+ "compared": [
+  "rows[*].test_psnr",
+  "mechanism.json",
+  "outcome label"
+ ],
+ "reported_not_gated": {
+  "max_abs_test_psnr_diff_db": 0.0,
+  "max_abs_train_psnr_diff_db": 0.0,
+  "primary": {
+   "D_p": {
+    "mean": -0.20500628153483072,
+    "sd": 0.49250220930368965,
+    "lo": -0.5179272562685298,
+    "hi": 0.10791469319886834,
+    "n": 12
+   },
+   "D_g": {
+    "mean": -0.11119778951009114,
+    "sd": 0.6882229148888384,
+    "lo": -0.5484737677550674,
+    "hi": 0.3260781887348851,
+    "n": 12
+   },
+   "sign_positive": 5,
+   "sign_negative": 7,
+   "outcome": "inconclusive (confounded: control interval leaves the margin)"
+  },
+  "rerun": {
+   "D_p": {
+    "mean": -0.20500628153483072,
+    "sd": 0.49250220930368965,
+    "lo": -0.5179272562685298,
+    "hi": 0.10791469319886834,
+    "n": 12
+   },
+   "D_g": {
+    "mean": -0.11119778951009114,
+    "sd": 0.6882229148888384,
+    "lo": -0.5484737677550674,
+    "hi": 0.3260781887348851,
+    "n": 12
+   },
+   "sign_positive": 5,
+   "sign_negative": 7,
+   "outcome": "inconclusive (confounded: control interval leaves the margin)"
+  }
+ },
+ "excluded_fields": [
+  "seconds",
+  "train_psnr (not in the protocol tolerance; max diff reported above)"
+ ],
+ "tolerances": {
+  "test_psnr": 0.05,
+  "mechanism.json": 1e-09,
+  "outcome": "exact"
+ },
+ "caveat": "existing __pycache__ folders were not deleted; -B stops new bytecode writes but Python may still read a pyc whose source stamp matches",
+ "matched": true,
+ "differences": []
+}

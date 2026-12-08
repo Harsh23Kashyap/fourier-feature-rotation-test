@@ -1,0 +1,5 @@
+# Structural numbers that are not results
+# publication year of the paper
+2020
+# confidence level of every reported interval
+95

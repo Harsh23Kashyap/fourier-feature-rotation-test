@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["fourfeat-rotation-prefs"],
+  "steps": [
+    {"name": "choose test image 9", "actions": [{"click": "[data-image='9']"}], "expect": [{"text": ["#sheet-title", "Test image 9"]}]},
+    {"name": "compare with test image 11", "actions": [{"select": ["#compare", "11"]}], "expect": [{"text": ["#compare-sheet h4", "Test image 11"]}]},
+    {"name": "open methods", "actions": [{"click": "#more summary"}], "expect": [{"visible": "#more details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file} website/dist/data.json"},
+  "minTabStops": 8
+}

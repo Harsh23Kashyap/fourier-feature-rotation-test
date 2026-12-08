@@ -1,0 +1,18 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/receipt_run.py ./results/runs/receipt-primary.json.gz 3600 -- ./environment/.venv/bin/python ./scripts/run_extension.py primary",
+ "started": "2026-12-06T03:42:49+0530",
+ "finished": "2026-12-06T03:48:17+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/runs/primary/rows.jsonl",
+  "results/runs/primary/mechanism.json",
+  "results/runs/primary/progress.jsonl",
+  "results/runs/receipt-primary.json.gz",
+  "results/runs/heavy-primary.log",
+  "results/extension-primary-analysis.json"
+ ],
+ "receipts": 1,
+ "amendment": "AMENDMENT-1.md",
+ "outcome": "inconclusive; target (mean D_p above +0.3 dB, interval above 0) missed"
+}

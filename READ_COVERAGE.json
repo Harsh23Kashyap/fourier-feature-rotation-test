@@ -1,0 +1,103 @@
+{
+ "paper": {
+  "title": "Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains",
+  "version": "arXiv 2006.10739v1",
+  "url": "https://arxiv.org/abs/2006.10739",
+  "pdf_sha256": "0b8f5b65d48c43920bb0033261735738750fec5c998d3e783f3ec0c1a8e9952c"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Related Work",
+  "3 Background and Notation",
+  "4 Fourier Features for a Tunable Stationary NTK",
+  "5 Manipulating the Fourier Feature Mapping",
+  "6 Experiments (6.1 Compared mappings, 6.2 Tasks, Table 1)",
+  "7 Conclusion",
+  "A.1 Optimizing validation error",
+  "A.2 Feature sparsity and network depth",
+  "A.3 Gradient descent does not optimize Fourier features",
+  "A.4 Visualizing underfitting and overfitting in 2D",
+  "E Task details (intro)",
+  "E.1 2D image (Table 3)",
+  "F Additional results figures (Figure 15)"
+ ],
+ "pages_total": 24,
+ "pages_read": 15,
+ "pages_skimmed": 9,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  12,
+  13,
+  14,
+  18,
+  19,
+  22
+ ],
+ "pages_skimmed_list": [
+  10,
+  11,
+  15,
+  16,
+  17,
+  20,
+  21,
+  23,
+  24
+ ],
+ "figures_total": 19,
+ "figures_inspected": [
+  "Figure 1 (text)",
+  "Figure 2 (text)",
+  "Figure 3 (text)",
+  "Figure 4 (text)",
+  "Table 1 (text, clean extraction)",
+  "Figure 6 (text)",
+  "Figure 9 (page image, 60 dpi)",
+  "Figure 10 (page image, 60 dpi)",
+  "Table 3 (text)",
+  "Figure 15 (page image, 50 dpi)"
+ ],
+ "code": {
+  "repo": "https://github.com/tancik/fourier-feature-networks",
+  "commit": "9c110c31ce3794222fff408ac27bbf74d8fe8993",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "LICENSE",
+    "lines": 21
+   },
+   {
+    "path": "README.md",
+    "lines": 25
+   },
+   {
+    "path": "Experiments/2d_image_regression.ipynb",
+    "lines": 581,
+    "note": "581 lines of code across 16 code cells"
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "Experiments/1d_*.ipynb, 2d_CT.ipynb, 3d_*.ipynb, axis_aligned_ex.ipynb, kernel_spreading.ipynb, toy_stationary_ex.ipynb, Demo.ipynb",
+   "reason": "not on the reproduced 2D image regression path"
+  }
+ ],
+ "open_questions": [
+  "Figure 9 test PSNR peak reads about 23 to 24 dB while Table 3 reports 25.57 for Gaussian on Natural; which images and setting produced Figure 9 is not stated",
+  "Notebook default scales for Text (gaussian 18, posenc 6) differ from Appendix E.1 (14 and 5)",
+  "Positional encoding frequencies in code are 2^linspace(0,s,128)-1, not sigma^(j/m) as written in Section 6.1",
+  "Gaussian vs positional encoding on Natural differs by 0.62 dB, within one standard deviation; no paired test reported",
+  "Best sigma at a reduced 128 x 128 training grid is unknown and must be re-swept"
+ ]
+}

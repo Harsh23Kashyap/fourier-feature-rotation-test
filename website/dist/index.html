@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Axis-aligned frequencies on natural images: a rotation test of Fourier features</title>
+  <meta name="description" content="Does positional encoding fit natural photos better because its frequencies sit on the image axes? A reduced-setting rotation test of Tancik et al. 2020.">
+  <script type="module" crossorigin src="/fourier-feature-rotation-test/assets/main-ChWjDjj4.js"></script>
+  <link rel="stylesheet" crossorigin href="/fourier-feature-rotation-test/assets/main-Br6XkJM1.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Fourier features, rotated</p>
+    <nav aria-label="Sections">
+      <a href="#halves">Paper and study</a>
+      <a href="#chart-title">Chart</a>
+      <a href="#bench">Image bench</a>
+      <a href="#more">Methods and sources</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page reads one file, data.json, from the same folder; it was missing, unreadable or not in the expected shape.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <p class="kicker">A question about Tancik et al., NeurIPS 2020</p>
+          <h1 id="question">Does positional encoding fit photos better because its frequencies sit on the image axes?</h1>
+          <p class="paper-line">The paper showed that mapping pixel coordinates through sines and cosines lets a small network fit fine image detail it otherwise blurs. Positional encoding, one such mapping, puts every frequency on the horizontal and vertical axes. We rotated that frequency set by 45 degrees and fit each version to the same photos.</p>
+          <div class="finding">
+            <h2>Our result, 128 pixel crops, 12 test images</h2>
+            <p><strong>Inconclusive.</strong> Axis-aligned positional encoding scored a mean of 0.21 dB lower test PSNR than its 45 degree rotation (95% interval -0.52 to +0.11 dB). It came out ahead on 5 of 12 images.</p>
+            <h2>Control, same 12 images</h2>
+            <p>Rotating Gaussian features, which have no preferred direction, by the same 45 degrees moved test PSNR by -0.11 dB (95% interval -0.55 to +0.33 dB). Rotation alone moves the score about as much as the effect under test, so the run is confounded.</p>
+          </div>
+          <p><a class="primary" href="#bench">Open the image bench</a></p>
+        </div>
+        <figure class="plate" aria-labelledby="plate-cap">
+          <div id="plate" class="plate-art"></div>
+          <figcaption id="plate-cap">Loading the saved test image</figcaption>
+        </figure>
+      </section>
+
+      <section id="halves" class="halves" aria-label="The paper and our study">
+        <article class="half" aria-labelledby="paper-h">
+          <p class="kicker">The paper</p>
+          <h2 id="paper-h">Paper: Natural images at 512 pixels, 2000 steps</h2>
+          <p><strong>What it set out to do.</strong> A network that takes a pixel position and returns a colour learns smooth shapes first and fine detail very slowly. Tancik, Srinivasan, Mildenhall and coauthors, with Ren Ng, explain this with the neural tangent kernel and propose a fix: feed the network sines and cosines of the coordinates instead of the raw coordinates.</p>
+          <p><strong>Method in plain terms.</strong> Each input point is projected onto a set of frequencies before it enters the network. Positional encoding uses frequencies spaced on a log scale along each axis. Gaussian Fourier features draw frequencies at random from a round Gaussian, so no direction is favoured. The width of that Gaussian sets how much detail the network can fit.</p>
+          <p><strong>What it reported.</strong> On 16 Natural test images (their Table 1), both mappings beat no mapping by several dB of test PSNR, and Gaussian features came out slightly ahead of positional encoding. The paper reports no rotation test.</p>
+        </article>
+        <article class="half" aria-labelledby="ours-h">
+          <p class="kicker">Our study</p>
+          <h2 id="ours-h">Ours: 128 pixel crops, 400 steps, one seed</h2>
+          <p><strong>What we reproduced, on 2 development images.</strong> The paper's ordering (no mapping, then positional encoding, then Gaussian) held on 2 of 2 images. Its 3 dB gap over no mapping held on 1 of 2; the second image's smooth crop left gaps of 1.40 and 1.19 dB.</p>
+          <p><strong>How close the setting is.</strong> 128 pixel crops instead of 512, 400 steps instead of 2000, Gaussian sigma 2.5 and positional encoding scale 4, converted from the paper's values without a new sweep, one seed, 12 of 16 test images. The difference from the paper is one of setup; nothing here tests its full-size results.</p>
+          <p><strong>What we added.</strong> The same positional encoding frequencies turned by 45 degrees, and rotated Gaussian features as a control, each fit to the same 12 test images.</p>
+        </article>
+      </section>
+
+      <section class="extension" aria-labelledby="ext-h">
+        <h2 id="ext-h">Our extension: positional encoding at 0 and 45 degrees, 12 test images</h2>
+        <div class="pair-list">
+          <p><span>Mean difference D_p (0 minus 45 degrees)</span> <span class="fig">-0.21 dB, 95% interval -0.52 to +0.11</span></p>
+          <p><span>Images where 0 degrees won</span> <span class="fig">5 of 12 (7 of 12 lost; a direction needed 9 of 12)</span></p>
+          <p><span>Target for supported</span> <span class="fig">mean above +0.3 dB and interval above 0: missed</span></p>
+          <p><span>Spearman of D_p with axis to diagonal spectral energy</span> <span class="fig">0.27 over 12 images</span></p>
+          <p><span>Mean train PSNR, 0 and 45 degrees</span> <span class="fig">37.21 and 37.90 dB</span></p>
+        </div>
+        <h3>Control: Gaussian features at 0 and 45 degrees, same 12 images</h3>
+        <div class="pair-list">
+          <p><span>Mean difference D_g</span> <span class="fig">-0.11 dB, 95% interval -0.55 to +0.33</span></p>
+          <p><span>Allowed control margin</span> <span class="fig">plus or minus 0.3 dB: left, so confounded</span></p>
+          <p><span>D_p minus D_g</span> <span class="fig">-0.09 dB, 95% interval -0.60 to +0.41</span></p>
+          <p><span>Mean train PSNR, 0 and 45 degrees</span> <span class="fig">32.90 and 32.84 dB</span></p>
+        </div>
+        <figure class="chart" aria-labelledby="chart-title">
+          <h3 id="chart-title">Per-image test PSNR differences, 12 test images, 128 pixel crops</h3>
+          <div id="chart" role="region" aria-label="Dot chart of the per-image differences" tabindex="0" class="scroll-region"></div>
+          <figcaption>Filled dot: positional encoding, 0 minus 45 degrees. Open ring: the Gaussian control. The shaded band is the plus or minus 0.3 dB control margin. A dot right of the zero rule means the axis-aligned version scored higher. The outlined row is the image open on the bench.</figcaption>
+        </figure>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Image bench: the 12 test images from our extension run</h2>
+        <p class="note">Pick an image to read its four fits, pick a second to compare, then export the pair. Values come from the validated run rows. The photos themselves are not shown: the dataset's terms have not been read yet.</p>
+        <div class="bench-grid">
+          <div class="bench-list">
+            <h3 id="list-h">Test images</h3>
+            <ul id="image-list" class="image-list" aria-labelledby="list-h"></ul>
+            <div class="walk">
+              <button id="play" type="button">Play through the images</button>
+              <button id="pause" type="button">Pause</button>
+              <p id="playstate" aria-live="polite">paused</p>
+            </div>
+          </div>
+          <div class="bench-sheet">
+            <h3 id="sheet-title" aria-live="polite"></h3>
+            <div id="sheet"></div>
+            <label for="compare">Compare with</label>
+            <select id="compare"></select>
+            <div id="compare-sheet"></div>
+            <button id="export" type="button" class="primary">Export this comparison</button>
+            <p class="note">The export is a JSON file with the package version, the data hash and the claim ids. tools/check_export.py checks it against the bundled data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="more" class="more" aria-label="Methods, limits, evidence and sources">
+        <details>
+          <summary>Methods</summary>
+          <p>Each Natural image is cropped to its 128 pixel centre. The network trains on the even pixels and is scored on the odd pixels it never saw (test PSNR). Positional encoding uses scale 4 and Gaussian features sigma 2.5, both converted from the paper rather than re-swept. Rotating a mapping turns every frequency by 45 degrees and changes nothing else. 48 of 48 fits completed in 328 s, about 6.8 s per fit, on a laptop CPU.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>Observed standard deviations (D_p 0.49 dB, D_g 0.69 dB) were 2 to 3 times the development estimates (0.17 and 0.22 dB), so the planned 0.14 dB interval half-width became 0.31 dB, above the 0.15 dB precision floor. One seed was used for the network and the frequencies, so seed noise is not separated from the rotation effect. Unrun: more seeds, a scale re-sweep at the 128 pixel crop, the full 512 x 512 2000 step setting, the basic mapping and the Text set.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>A separately implemented validator recomputed every statistic from the raw rows, passed 26 of 26 checks and rejected 7 of 7 planted corruptions. A clean rerun of all 48 fits matched, with a maximum test PSNR difference of 0.0 dB against a 0.05 dB tolerance.</p>
+          <ul id="claim-list" class="claim-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Tancik et al., Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains, NeurIPS 2020: <a href="https://arxiv.org/abs/2006.10739">arXiv abstract</a>. Cited, not copied.</li>
+            <li>Authors' code: <a href="https://github.com/tancik/fourier-feature-networks">fourier-feature-networks</a>, MIT license. Our fitting code is a fresh implementation of its 2D image regression setup.</li>
+            <li>Natural images: the authors' DIV2K-derived set; <a href="https://data.vision.ee.ethz.ch/cvl/DIV2K/">DIV2K</a> terms not yet read, so no image is shown here.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains (Tancik et al., 2020); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/fourier-feature-rotation-test">Source and supplied research evidence</a></p></body>
+</html>
