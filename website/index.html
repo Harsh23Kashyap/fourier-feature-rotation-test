@@ -49,8 +49,8 @@
         <article class="half" aria-labelledby="paper-h">
           <p class="kicker">The paper</p>
           <h2 id="paper-h">Paper: Natural images at 512 pixels, 2000 steps</h2>
-          <p><strong>What it set out to do.</strong> A network that takes a pixel position and returns a colour learns smooth shapes first and fine detail very slowly. Tancik, Srinivasan, Mildenhall and coauthors, with Ren Ng, explain this with the neural tangent kernel and propose a fix: feed the network sines and cosines of the coordinates instead of the raw coordinates.</p>
-          <p><strong>Method in plain terms.</strong> Each input point is projected onto a set of frequencies before it enters the network. Positional encoding uses frequencies spaced on a log scale along each axis. Gaussian Fourier features draw frequencies at random from a round Gaussian, so no direction is favoured. The width of that Gaussian sets how much detail the network can fit.</p>
+          <p><strong>Research question.</strong> A network that takes a pixel position and returns a colour learns smooth shapes first and fine detail very slowly. Tancik, Srinivasan, Mildenhall and coauthors, with Ren Ng, explain this with the neural tangent kernel and propose a fix: feed the network sines and cosines of the coordinates instead of the raw coordinates.</p>
+          <p><strong>Method.</strong> Each input point is projected onto a set of frequencies before it enters the network. Positional encoding uses frequencies spaced on a log scale along each axis. Gaussian Fourier features draw frequencies at random from a round Gaussian, so no direction is favoured. The width of that Gaussian sets how much detail the network can fit.</p>
           <p><strong>What it reported.</strong> On 16 Natural test images (their Table 1), both mappings beat no mapping by several dB of test PSNR, and Gaussian features came out slightly ahead of positional encoding. The paper reports no rotation test.</p>
         </article>
         <article class="half" aria-labelledby="ours-h">
@@ -105,7 +105,7 @@
             <select id="compare"></select>
             <div id="compare-sheet"></div>
             <button id="export" type="button" class="primary">Export this comparison</button>
-            <p class="note">The export is a JSON file with the package version, the data hash and the claim ids. tools/check_export.py checks it against the bundled data.</p>
+            <p class="note">The JSON export includes the package version, data hash and claim IDs. tools/check_export.py checks it against the bundled data.</p>
           </div>
         </div>
       </section>
